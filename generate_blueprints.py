@@ -11,7 +11,7 @@ from reportlab.lib.pagesizes import letter, landscape
 from reportlab.lib import colors
 from reportlab.pdfgen import canvas
 
-PDF_PATH = "/Users/dlpo.c./Desktop/PLANOS_PRODUCCION_REPISAS_FLOTANTES.pdf"
+PDF_PATH = "/Users/dlp/Desktop/PLANOS_PRODUCCION_REPISAS_FLOTANTES.pdf"
 
 # Paleta técnica de ingeniería
 C_BORDER_FRAME = colors.HexColor("#1E293B")

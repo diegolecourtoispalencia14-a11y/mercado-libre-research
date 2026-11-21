@@ -42,3 +42,4 @@ frontend/dist/
 
 # Docker volume mounts / temp
 *.log
+.venv/
