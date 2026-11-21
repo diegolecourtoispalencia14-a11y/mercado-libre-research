@@ -2,10 +2,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(env_file=(".env", "../.env"), env_file_encoding="utf-8", extra="ignore")
 
-    database_url: str = "postgresql://postgres:postgres@postgres:5432/research"
-    redis_url: str = "redis://redis:6379"
+    database_url: str = "sqlite:////Users/dlp/Developer/mercado-libre-research/research.db"
+    redis_url: str = "redis://127.0.0.1:6379"
     ml_site_id: str = "MLM"
     ml_access_token: str = ""
     ml_refresh_token: str = ""

@@ -14,6 +14,13 @@ export function getMercadoLibreUrl(product) {
     return product.permalink
   }
 
+  if (product?.ml_id && typeof product.ml_id === 'string' && product.ml_id.startsWith('MLM')) {
+    const digits = product.ml_id.replace(/^MLM-?/, '')
+    if (/^\d+$/.test(digits)) {
+      return `https://articulo.mercadolibre.com.mx/MLM-${digits}`
+    }
+  }
+
   const title = product?.title || ''
   if (!title) {
     return 'https://www.mercadolibre.com.mx'
