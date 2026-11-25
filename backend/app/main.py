@@ -11,12 +11,20 @@ from app.security_middleware import SecurityHeadersMiddleware, api_rate_limiter
 from app.routers import search, analyze, compare, reports, auth, radar
 from app.routers.auth import get_current_user
 from app.services.opportunity_scanner import scanner_service
+from app.database import Base, engine
+import app.models  # noqa: F401
 
 scheduler = BackgroundScheduler()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Ensure all tables exist on startup
+    try:
+        Base.metadata.create_all(bind=engine)
+    except Exception:
+        pass
+
     # Start 24/7 background scanner (every 4 hours)
     try:
         scheduler.add_job(
@@ -43,10 +51,20 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# 0. Handle /api prefix from Vercel rewrites or reverse proxies
+@app.middleware("http")
+async def handle_api_prefix_middleware(request: Request, call_next):
+    path = request.scope.get("path", "")
+    if path.startswith("/api/"):
+        request.scope["path"] = path[4:]
+    elif path == "/api":
+        request.scope["path"] = "/"
+    return await call_next(request)
+
 # 1. OWASP Top 10 Security Headers Middleware
 app.add_middleware(SecurityHeadersMiddleware)
 
-# 2. Strict CORS policy
+# 2. Strict CORS policy with Vercel deployment support
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -57,6 +75,7 @@ app.add_middleware(
         "http://localhost:8080",
         "http://127.0.0.1:8080",
     ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],

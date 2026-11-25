@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+**/.env
+tests
+frontend/node_modules
+backend/.pytest_cache
+backend/tests
+docs
+illustrations
+generate_*.py
+*.log

@@ -23,10 +23,16 @@ export async function apiFetch(path, options = {}) {
   if (!resp.ok) {
     let errorDetail = `API error ${resp.status}`
     try {
-      const errJson = await resp.json()
-      if (errJson.detail) errorDetail = errJson.detail
+      const text = await resp.text()
+      try {
+        const errJson = JSON.parse(text)
+        if (errJson.detail) errorDetail = errJson.detail
+        else if (text) errorDetail = text
+      } catch {
+        if (text) errorDetail = text
+      }
     } catch {
-      errorDetail = await resp.text()
+      // keep fallback
     }
     throw new Error(errorDetail)
   }

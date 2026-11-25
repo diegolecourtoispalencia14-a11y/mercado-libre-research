@@ -43,4 +43,6 @@ frontend/dist/
 # Docker volume mounts / temp
 *.log
 *.db
+!research.db
 .venv/
+.vercel
