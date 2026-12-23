@@ -54,12 +54,12 @@ class Settings(BaseSettings):
     ml_client_id: str = ""
     ml_client_secret: str = ""
 
-    # Security & Auth Settings
+    # Security & Auth Settings (override via .env in production)
     auth_enabled: bool = True
-    secret_key: str = "e98c9fc1-flamante-lab-secret-key-riviera-maya-2026-auth"
+    secret_key: str = "change-me-via-SECRET_KEY-env-var"
     admin_username: str = "admin"
-    admin_password: str = "Admin!Riviera2026"
-    admin_email: str = "admin@flamante.lab"
+    admin_password: str = ""
+    admin_email: str = "admin@example.com"
     token_expire_hours: int = 8
     max_login_attempts: int = 5
     lockout_duration_seconds: int = 60

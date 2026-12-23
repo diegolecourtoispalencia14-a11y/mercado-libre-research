@@ -7,8 +7,8 @@ export default function LoginPage() {
   const location = useLocation()
   const { login, isAuthenticated } = useAuth()
 
-  const [username, setUsername] = useState('admin')
-  const [password, setPassword] = useState('Admin!Riviera2026')
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
   const [honeypot, setHoneypot] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -170,10 +170,10 @@ export default function LoginPage() {
               </button>
             </form>
 
-            {/* Quick credentials chip */}
+            {/* Security notice */}
             <div className="pt-2 border-t border-white/[0.06] text-center">
               <p className="text-[11px] font-mono text-white/40">
-                Credencial Inicial: <span className="text-white/70">admin</span> / <span className="text-flamante-flame">Admin!Riviera2026</span>
+                Acceso restringido · Credenciales gestionadas vía variables de entorno
               </p>
             </div>
           </div>

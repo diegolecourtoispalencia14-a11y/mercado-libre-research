@@ -168,9 +168,9 @@ def build_pdf():
 
     cred_data = [
         [Paragraph("Dato de Acceso", table_header_style), Paragraph("Información para Ingresar", table_header_style), Paragraph("Notas Importantes", table_header_style)],
-        [Paragraph("Enlace Web", table_cell_style), Paragraph("https://scholarships-warming-entertainment-improvements.trycloudflare.com", code_style), Paragraph("Acceso directo seguro vía navegador.", table_cell_style)],
+        [Paragraph("Enlace Web", table_cell_style), Paragraph("https://<dominio-autorizado>", code_style), Paragraph("Acceso directo seguro vía navegador.", table_cell_style)],
         [Paragraph("Usuario", table_cell_style), Paragraph("admin", code_style), Paragraph("Cuenta de acceso con privilegios completos.", table_cell_style)],
-        [Paragraph("Contraseña", table_cell_style), Paragraph("Admin!Riviera2026", code_style), Paragraph("Respetar mayúsculas y caracteres especiales.", table_cell_style)],
+        [Paragraph("Contraseña", table_cell_style), Paragraph("<definida vía ADMIN_PASSWORD>", code_style), Paragraph("Respetar mayúsculas y caracteres especiales.", table_cell_style)],
         [Paragraph("Sesión Activa", table_cell_style), Paragraph("8 Horas continuas", table_cell_style), Paragraph("Tras 8h de inactividad, vuelve a iniciar sesión.", table_cell_style)],
     ]
     t_cred = Table(cred_data, colWidths=[100, 240, 164])

@@ -9,9 +9,9 @@ Puedes ingresar a la herramienta desde cualquier computadora o teléfono móvil 
 
 | Dato de Acceso | Detalle |
 | :--- | :--- |
-| **Enlace Web** | `https://wrapped-thanksgiving-date-dolls.trycloudflare.com` *(o la dirección interna autorizada)* |
-| **Usuario** | `admin` |
-| **Contraseña** | `Admin!Riviera2026` |
+| **Enlace Web** | `https://<tu-dominio-autorizado>` *(configurado vía despliegue / Cloudflare Tunnel)* |
+| **Usuario** | `admin` *(o el definido en `ADMIN_USERNAME`)* |
+| **Contraseña** | `<configurada mediante variable de entorno ADMIN_PASSWORD>` |
 | **Duración de la Sesión** | 8 horas *(después de este tiempo, vuelve a ingresar tus datos)* |
 
 > ⚠️ **Importante sobre la seguridad:**  
